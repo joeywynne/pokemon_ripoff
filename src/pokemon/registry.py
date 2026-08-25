@@ -1,4 +1,4 @@
-from src.pokemon.species import DROWZEE, GASTLY, NIDORAN, ABRA
+from src.pokemon.species import ABRA, DROWZEE, GASTLY, NIDORAN
 
 ALL_SPECIES = [
     DROWZEE,

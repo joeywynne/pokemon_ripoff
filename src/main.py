@@ -2,8 +2,8 @@ import argparse
 import logging
 
 from src.core.game import Game
-from src.core.map.tile_map import generate_tile_map
 from src.core.map.collision_map import generate_collision_map
+from src.core.map.tile_map import generate_tile_map
 from src.world_generation.map_generator import MapGenerator
 
 

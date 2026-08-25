@@ -1,7 +1,8 @@
 import pygame
-from src.core.map.tile_map import TileMap
-from src.core.settings import WHITE, TILE_SIZE
+
 from src.core.camera import Camera
+from src.core.map.tile_map import TileMap
+from src.core.settings import TILE_SIZE, WHITE
 from src.display.assets import AssetStore
 
 

@@ -1,10 +1,11 @@
-from src.entities.entity import Entity, SpriteInfo
-from src.core.settings import PLAYER_SIZE, PLAYER_SPEED
-import pygame
 from pathlib import Path
 
-from src.entities.pokeball import Pokeball, get_pokeball_trajectory
+import pygame
+
 from src.behaviours.behaviour import PlayerBehaviour
+from src.core.settings import PLAYER_SIZE, PLAYER_SPEED
+from src.entities.entity import Entity, SpriteInfo
+from src.entities.pokeball import Pokeball, get_pokeball_trajectory
 from src.utils import normalise_vector
 
 

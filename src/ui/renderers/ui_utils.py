@@ -1,18 +1,18 @@
+
 import pygame
-from typing import Optional
 
 
 def draw_window(
     surface: pygame.Surface,
     title: str,
-    sub_title: Optional[str],
+    sub_title: str | None,
     font_name: str,
     font_size: int,
     padding: int,
-    width: Optional[int] = None,
-    height: Optional[int] = None,
-    x: Optional[int] = None,
-    y: Optional[int] = None,
+    width: int | None = None,
+    height: int | None = None,
+    x: int | None = None,
+    y: int | None = None,
 ):
     if not width:
         w = surface.get_width()

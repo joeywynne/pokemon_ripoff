@@ -1,16 +1,17 @@
-from dataclasses import dataclass
 import uuid
-import pygame
-from typing import Optional
+from dataclasses import dataclass
 from pathlib import Path
+
+import pygame
+
 from src.behaviours.behaviour import MovementBehaviour
 
 
 @dataclass
 class SpriteInfo:
     relative_path: Path
-    position: Optional[tuple] = None
-    sprite_size: Optional[tuple] = None
+    position: tuple | None = None
+    sprite_size: tuple | None = None
 
 
 class Entity:

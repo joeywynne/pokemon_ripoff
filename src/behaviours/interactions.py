@@ -1,10 +1,15 @@
+from src.behaviours.behaviour import (
+    EntityTargetingSystem,
+    FleeBehaviour,
+    FollowBehaviour,
+    TemporaryBehaviour,
+)
 from src.core.game_state import GameState
 from src.entities.entity import Entity
 from src.entities.player import Player
-from src.entities.pokemon import Pokemon
 from src.entities.pokeball import Pokeball
+from src.entities.pokemon import Pokemon
 from src.pokemon.catching import attempt_capture
-from src.behaviours.behaviour import FollowBehaviour, FleeBehaviour, TemporaryBehaviour, EntityTargetingSystem
 
 
 def process_interaction(

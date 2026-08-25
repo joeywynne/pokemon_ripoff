@@ -1,11 +1,12 @@
-from typing import Optional
+import math
+
 import pygame
+
+from src.core.camera import Camera
 from src.display.assets import AssetStore
 from src.entities.entity import Entity
 from src.entities.pokeball import Projectile
-from src.core.camera import Camera
 from src.entities.pokemon import Pokemon
-import math
 
 
 class EntitiesRenderer:
@@ -19,7 +20,7 @@ class EntitiesRenderer:
         entity: Entity,
         camera: Camera,
         target_entity: Entity,
-        debug: Optional[bool] = False,
+        debug: bool | None = False,
     ):
         scale_y = 1
         scale_x = 1
@@ -175,7 +176,7 @@ class EntitiesRenderer:
         surface: pygame.Surface,
         camera: Camera,
         target_entity,
-        debug: Optional[bool] = False,
+        debug: bool | None = False,
     ):
         for entity in self.entities:
             self.draw_entity(surface, entity, camera, target_entity, debug)

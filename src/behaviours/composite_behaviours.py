@@ -1,16 +1,15 @@
+import random
 from enum import Enum, auto
 
 from src.behaviours.behaviour import (
     EntityTargetingSystem,
-    MovementBehaviour,
-    WanderBehaviour,
-    StationaryBehaviour,
     FleeBehaviour,
     FollowBehaviour,
+    MovementBehaviour,
+    StationaryBehaviour,
     TeleportBehaviour,
+    WanderBehaviour,
 )
-import random
-
 from src.behaviours.targeting_system import NearestTargeting
 
 

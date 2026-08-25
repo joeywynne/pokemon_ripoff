@@ -1,8 +1,9 @@
-from src.entities.pokemon import Pokemon
-from src.behaviours.composite_behaviours import BuddyBehaviour
 from dataclasses import dataclass, field
-from src.pokemon.registry import ALL_SPECIES
+
+from src.behaviours.composite_behaviours import BuddyBehaviour
 from src.core.events import PokemonCapturedEvent
+from src.entities.pokemon import Pokemon
+from src.pokemon.registry import ALL_SPECIES
 
 
 @dataclass

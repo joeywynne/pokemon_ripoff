@@ -1,5 +1,5 @@
-from src.core.map.tile_map import TileMap
 from src.core.map.grid_map import GridMap
+from src.core.map.tile_map import TileMap
 from src.core.map.tiles import TILE_REGISTRY
 
 

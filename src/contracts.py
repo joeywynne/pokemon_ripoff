@@ -1,8 +1,8 @@
 # Neutral module for type definitions which depends on structural types / Protocol shapes
 # Not dependant on concrete Classes
 
-from typing import Protocol
 from dataclasses import dataclass, field
+from typing import Protocol
 
 
 class EntityPositionProtocol(Protocol):

@@ -1,17 +1,17 @@
-from src.behaviours.composite_behaviours import (
-    StationaryWanderBehaviour,
-    StationaryTeleportBehaviour,
-    WanderFollowBehaviour,
-    WanderFleeBehaviour,
-)
 from src.behaviours.behaviour import (
+    FleeBehaviour,
+    FollowBehaviour,
+    PacingBehaviour,
     PlayerBehaviour,
     PokeballBehaviour,
     StationaryBehaviour,
-    PacingBehaviour,
-    FollowBehaviour,
-    FleeBehaviour,
     TeleportBehaviour,
+)
+from src.behaviours.composite_behaviours import (
+    StationaryTeleportBehaviour,
+    StationaryWanderBehaviour,
+    WanderFleeBehaviour,
+    WanderFollowBehaviour,
 )
 
 BEHAVIOUR_FACTORIES = {

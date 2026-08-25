@@ -1,5 +1,6 @@
-from src.core.settings import DEADZONE_RATIO_WIDTH, DEADZONE_RATIO_HEIGHT
 import pygame
+
+from src.core.settings import DEADZONE_RATIO_HEIGHT, DEADZONE_RATIO_WIDTH
 
 
 class Camera:

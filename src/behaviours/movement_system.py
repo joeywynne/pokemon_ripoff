@@ -1,10 +1,11 @@
-from src.core.game_state import GameState
-from src.entities.entity import Entity
-from src.core.map.collision_map import CollisionMap
+import pygame
+
 from src.behaviours.interactions import process_interaction
+from src.core.game_state import GameState
+from src.core.map.collision_map import CollisionMap
+from src.entities.entity import Entity
 from src.entities.player import Player
 from src.utils import normalise_vector
-import pygame
 
 
 def move_entities(
@@ -62,7 +63,7 @@ def move_entity(entity, collision_map: CollisionMap):
 
 
 def final_safety(
-    entity, collision_map: CollisionMap, previous_position: tuple[float, float] = None
+    entity, collision_map: CollisionMap, previous_position: tuple[float, float] | None = None
 ):
     """Ensure the entity is not stuck in a wall after movement."""
     if can_move_to(entity.get_rect(), collision_map):

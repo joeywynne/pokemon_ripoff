@@ -1,6 +1,7 @@
 from math import atan2, radians
-from src.contracts import EntityPositionProtocol
 from typing import Protocol
+
+from src.contracts import EntityPositionProtocol
 
 
 class TargetingProtocol(Protocol):

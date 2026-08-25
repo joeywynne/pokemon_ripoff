@@ -1,6 +1,6 @@
-import pygame
 from pathlib import Path
-from typing import Optional
+
+import pygame
 
 
 class AssetStore:
@@ -12,8 +12,8 @@ class AssetStore:
         self,
         relative_path: str,
         entity_size: int,
-        position: Optional[tuple[int, int]] = None,
-        sprite_size: Optional[tuple[int, int]] = None,
+        position: tuple[int, int] | None = None,
+        sprite_size: tuple[int, int] | None = None,
         alpha: bool = True,
     ) -> pygame.Surface:
         """Load a sprite from the assets directory.

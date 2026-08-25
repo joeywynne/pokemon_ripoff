@@ -1,12 +1,10 @@
+import random
 from enum import Enum
 
-from src.entities.entity import Entity
-from src.pokemon.species import PokemonSpecies
-
-from src.core.settings import TILE_SIZE
-import random
-from src.pokemon.species import DROWZEE, GASTLY, NIDORAN, ABRA
 from src.behaviours.behaviour_registry import BEHAVIOUR_FACTORIES
+from src.core.settings import TILE_SIZE
+from src.entities.entity import Entity
+from src.pokemon.species import ABRA, DROWZEE, GASTLY, NIDORAN, PokemonSpecies
 
 
 class PokemonState(Enum):

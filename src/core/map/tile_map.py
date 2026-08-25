@@ -1,8 +1,8 @@
+from src.core import settings
 from src.core.map.grid_map import GridMap
 from src.core.map.tiles import TILE_REGISTRY, Tile
 from src.world_generation.biomes import BiomeType
 from src.world_generation.region_map import RegionMap
-from src.core import settings
 
 
 class TileMap(GridMap):
@@ -36,9 +36,7 @@ def generate_tile_map(width: int, height: int, regions_map: RegionMap) -> TileMa
             region = regions_map.grid[y][x]
             if region:
                 # Assign tile type based on the region's biome
-                if region.biome == BiomeType.FOREST:
-                    tile_map.set_tile(x, y, 1)
-                elif region.biome == BiomeType.GRASSLAND:
+                if region.biome == BiomeType.FOREST or region.biome == BiomeType.GRASSLAND:
                     tile_map.set_tile(x, y, 1)
                 elif region.biome == BiomeType.WATER:
                     tile_map.set_tile(x, y, 2)

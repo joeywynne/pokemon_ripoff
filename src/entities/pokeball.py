@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from src.contracts import EntityPositionProtocol, UpdateContext
-from src.entities.entity import Entity, SpriteInfo
 from src.behaviours.behaviour import PokeballBehaviour
+from src.contracts import EntityPositionProtocol, UpdateContext
 from src.core.settings import POKEBALL_SIZE
+from src.entities.entity import Entity, SpriteInfo
 
 
 class Position:
@@ -64,7 +64,7 @@ def get_pokeball_trajectory(
 
     simulation = PokeballBehaviour(direction, throw_power)
     points = []
-    for _ in range(0, 100):  # Simulate for 100 frames
+    for _ in range(100):  # Simulate for 100 frames
         dx, dy = simulation.get_intended_move(simulation_ball, simulation_context)
         start_x += dx
         start_y += dy

@@ -1,7 +1,7 @@
-from src.core.settings import WHITE, BLACK, RED, BLUE, GREEN, BROWN
-from typing import Tuple, Optional
 
-Colour = Tuple[int, int, int]
+from src.core.settings import BLACK, BLUE, BROWN, GREEN, RED, WHITE
+
+Colour = tuple[int, int, int]
 
 # Long grass slower
 # Some sort of sharp or poison effect
@@ -15,11 +15,11 @@ class Tile:
     is_passable: bool = True
     speed_modifier: float = 1.0
     colour: Colour = WHITE
-    texture: Optional[str] = None
+    texture: str | None = None
 
     @property
     def has_action(self):
-        return hasattr(self, "action") and callable(getattr(self, "action"))
+        return hasattr(self, "action") and callable(self.action)
 
 
 class GrassTile(Tile):
@@ -27,7 +27,7 @@ class GrassTile(Tile):
 
     speed_modifier: float = 0.8
     colour: Colour = GREEN
-    texture: Optional[str] = "tiles/highland.png"
+    texture: str | None = "tiles/highland.png"
 
 
 class WaterTile(Tile):
@@ -35,14 +35,14 @@ class WaterTile(Tile):
 
     speed_modifier: float = 1.2
     colour: Colour = BLUE
-    texture: Optional[str] = "tiles/water.png"
+    texture: str | None = "tiles/water.png"
 
 
 class GroundTile(Tile):
     "Ground textured tile with speed modifier."
 
     colour: Colour = BROWN
-    texture: Optional[str] = "tiles/path.png"
+    texture: str | None = "tiles/path.png"
 
 
 class ActionTile(Tile):

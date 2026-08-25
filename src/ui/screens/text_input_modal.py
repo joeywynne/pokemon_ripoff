@@ -1,4 +1,5 @@
 import pygame
+
 from src.ui.renderers.text_input_renderer import TextInputRenderer
 
 
@@ -35,9 +36,8 @@ class TextInputModal:
                     self.text = self.text[:-1]
                 else:
                     char = event.unicode
-                    if char and char.isprintable():
-                        if len(self.text) < self.max_length:
-                            self.text += char
+                    if char and char.isprintable() and len(self.text) < self.max_length:
+                        self.text += char
 
     def render(self, surface):
         self.renderer.render(surface, self)

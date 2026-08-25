@@ -1,6 +1,7 @@
 from src.core.map.grid_map import GridMap
-from src.world_generation.region import Region
 from src.world_generation.biomes import BiomeType
+from src.world_generation.region import Region
+
 
 class RegionMap(GridMap):
     pass

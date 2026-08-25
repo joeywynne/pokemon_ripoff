@@ -1,24 +1,26 @@
 import logging
+
 import pygame
-from src.core.map.collision_map import CollisionMap
-from src.core.map.tile_map import TileMap
-from src.core.settings import SCREEN_HEIGHT, SCREEN_WIDTH, FPS
-from src.display.map_renderer import MapRenderer
-from src.entities.player import Player
-from src.entities.pokemon import generate_pokemon
-from src.display.renderer import Renderer
-from src.display.entities_renderer import EntitiesRenderer
-from src.core.camera import Camera
-from src.display.assets import AssetStore
+
 from src.behaviours.movement_system import move_entities
 from src.contracts import UpdateContext
-from src.core.game_state import GameState
-from src.ui.renderers.party_renderer import PartyRenderer
-from src.ui.screens.party_screen import PartyScreen
-from src.ui.ui_handler import UIManager
-from src.ui.screens.text_input_modal import TextInputModal
-from src.ui.renderers.text_input_renderer import TextInputRenderer
+from src.core.camera import Camera
 from src.core.events import PokemonCapturedEvent
+from src.core.game_state import GameState
+from src.core.map.collision_map import CollisionMap
+from src.core.map.tile_map import TileMap
+from src.core.settings import FPS, SCREEN_HEIGHT, SCREEN_WIDTH
+from src.display.assets import AssetStore
+from src.display.entities_renderer import EntitiesRenderer
+from src.display.map_renderer import MapRenderer
+from src.display.renderer import Renderer
+from src.entities.player import Player
+from src.entities.pokemon import generate_pokemon
+from src.ui.renderers.party_renderer import PartyRenderer
+from src.ui.renderers.text_input_renderer import TextInputRenderer
+from src.ui.screens.party_screen import PartyScreen
+from src.ui.screens.text_input_modal import TextInputModal
+from src.ui.ui_handler import UIManager
 
 logger = logging.getLogger(__name__)
 
@@ -129,7 +131,6 @@ class Game:
 
     def open_inventory_screen(self):
         logger.info("Opening inventory screen")
-        pass
 
     def close_inventory_screen(self):
         logger.info("Closing inventory screen")

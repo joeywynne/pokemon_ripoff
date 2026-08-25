@@ -1,10 +1,10 @@
-import pygame
-
-from src.contracts import EntityPositionProtocol
-from src.core import settings
-from src.behaviours.targeting_system import TargetingProtocol, VisionTargeting
 import random
 
+import pygame
+
+from src.behaviours.targeting_system import TargetingProtocol, VisionTargeting
+from src.contracts import EntityPositionProtocol
+from src.core import settings
 
 
 class MovementBehaviour:

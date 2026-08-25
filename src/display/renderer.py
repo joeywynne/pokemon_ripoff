@@ -1,10 +1,11 @@
+
 import pygame
-from typing import Optional
-from src.core.settings import BLACK, GREEN, MAX_THROW_POWER, RED
-from src.display.map_renderer import MapRenderer
-from src.display.entities_renderer import EntitiesRenderer
-from src.entities.player import Player
+
 from src.core.camera import Camera
+from src.core.settings import BLACK, GREEN, MAX_THROW_POWER, RED
+from src.display.entities_renderer import EntitiesRenderer
+from src.display.map_renderer import MapRenderer
+from src.entities.player import Player
 
 
 class Renderer:
@@ -22,8 +23,8 @@ class Renderer:
         self,
         player: Player,
         camera: Camera,
-        fps_text: Optional[pygame.Surface] = None,
-        debug: Optional[bool] = False,
+        fps_text: pygame.Surface | None = None,
+        debug: bool | None = False,
     ):
         self.screen.fill(BLACK)
         camera.follow(player.get_rect(), player.velocity)
