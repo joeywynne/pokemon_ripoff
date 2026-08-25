@@ -9,7 +9,10 @@ from src.utils import normalise_vector
 
 
 def move_entities(
-    entities: list[Entity], collision_map: CollisionMap, game_state: GameState, player: Player
+    entities: list[Entity],
+    collision_map: CollisionMap,
+    game_state: GameState,
+    player: Player,
 ) -> None:
     """Move all entities based on their desired moves and resolve collisions.
 
@@ -63,7 +66,9 @@ def move_entity(entity, collision_map: CollisionMap):
 
 
 def final_safety(
-    entity, collision_map: CollisionMap, previous_position: tuple[float, float] | None = None
+    entity,
+    collision_map: CollisionMap,
+    previous_position: tuple[float, float] | None = None,
 ):
     """Ensure the entity is not stuck in a wall after movement."""
     if can_move_to(entity.get_rect(), collision_map):
@@ -87,7 +92,10 @@ def can_move_to(target_rect: pygame.Rect, collision_map: CollisionMap) -> bool:
 
 
 def resolve_all_collisions(
-    entities: list[Entity], collision_map: CollisionMap, game_state: GameState, player: Player
+    entities: list[Entity],
+    collision_map: CollisionMap,
+    game_state: GameState,
+    player: Player,
 ):
     """Resolve any collisions between entities.
 

@@ -36,7 +36,10 @@ def generate_tile_map(width: int, height: int, regions_map: RegionMap) -> TileMa
             region = regions_map.grid[y][x]
             if region:
                 # Assign tile type based on the region's biome
-                if region.biome == BiomeType.FOREST or region.biome == BiomeType.GRASSLAND:
+                if (
+                    region.biome == BiomeType.FOREST
+                    or region.biome == BiomeType.GRASSLAND
+                ):
                     tile_map.set_tile(x, y, 1)
                 elif region.biome == BiomeType.WATER:
                     tile_map.set_tile(x, y, 2)

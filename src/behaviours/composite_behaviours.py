@@ -49,16 +49,17 @@ class StationaryWanderBehaviour(MovementBehaviour):
 class WanderFollowBehaviour(MovementBehaviour):
 
     def __init__(
-            self,
-            follow_speed_multiplier=2.0,
-            min_distance=50,
-            stop_targeting_distance=150,
-            start_targeting_distance=100):
+        self,
+        follow_speed_multiplier=2.0,
+        min_distance=50,
+        stop_targeting_distance=150,
+        start_targeting_distance=100,
+    ):
         self.wander = WanderBehaviour(allow_stationary=False)
-        
+
         follow_targeting = NearestTargeting(
             start_targeting_distance=start_targeting_distance,
-            stop_targeting_distance=stop_targeting_distance
+            stop_targeting_distance=stop_targeting_distance,
         )
         self.follow = FollowBehaviour(
             targeting_system=follow_targeting,
@@ -79,9 +80,11 @@ class WanderFleeBehaviour(MovementBehaviour):
         flee_targeting = NearestTargeting(
             start_targeting_distance=100, stop_targeting_distance=150
         )
-        self.flee = FleeBehaviour(speed_multiplier=flee_speed_multiplier, targeting_system=flee_targeting)
+        self.flee = FleeBehaviour(
+            speed_multiplier=flee_speed_multiplier, targeting_system=flee_targeting
+        )
         self.wander = WanderBehaviour()
-        
+
     def get_intended_move(self, entity, update_context):
         target = self.flee.select_target(entity, update_context)
         if target is not None:
@@ -128,12 +131,13 @@ class BuddyBehaviour(MovementBehaviour):
         follow_min_distance: int = 10,
     ):
         self.follow_player = WanderFollowBehaviour(
-            follow_speed_multiplier=follow_player_speed_mult, min_distance=wander_min_distance
+            follow_speed_multiplier=follow_player_speed_mult,
+            min_distance=wander_min_distance,
         )
         self.attack = FollowBehaviour(
             speed_multiplier=follow_speed_mult,
             min_distance=follow_min_distance,
-            targeting_system=EntityTargetingSystem()
+            targeting_system=EntityTargetingSystem(),
         )
         self.attack_target = None
 

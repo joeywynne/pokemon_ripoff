@@ -197,7 +197,7 @@ class FollowBehaviour(MovementBehaviour):
         self,
         targeting_system: TargetingProtocol,
         speed_multiplier: float = 1.0,
-        min_distance: int = 50
+        min_distance: int = 50,
     ):
         self.speed_multiplier = speed_multiplier
         self.min_distance = min_distance
@@ -205,7 +205,7 @@ class FollowBehaviour(MovementBehaviour):
 
     def select_target(self, entity, update_context):
         return self.targeting_system.get_target(entity, update_context.nearby_entities)
-    
+
     def move_towards_target(self, entity, target):
         dx = target.x - entity.x
         dy = target.y - entity.y
@@ -225,13 +225,15 @@ class FollowBehaviour(MovementBehaviour):
 
 class FleeBehaviour(MovementBehaviour):
 
-    def __init__(self, targeting_system: TargetingProtocol, speed_multiplier: float = 1.0):
+    def __init__(
+        self, targeting_system: TargetingProtocol, speed_multiplier: float = 1.0
+    ):
         self.speed_multiplier = speed_multiplier
         self.targeting_system = targeting_system
 
     def select_target(self, entity, update_context):
         return self.targeting_system.get_target(entity, update_context.nearby_entities)
-    
+
     def move_away_from_target(self, entity, target):
         dx = entity.x - target.x
         dy = entity.y - target.y
@@ -300,7 +302,8 @@ class TemporaryBehaviour(MovementBehaviour):
             entity,
             update_context,
         )
-    
+
+
 class EntityTargetingSystem(TargetingProtocol):
     def __init__(self, target: EntityPositionProtocol | None = None):
         self.target = target

@@ -9,4 +9,3 @@ class Region:
     name: str
     centre_x: int
     centre_y: int
-

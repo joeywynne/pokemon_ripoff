@@ -43,14 +43,14 @@ def process_pokeball_hit(pokeball: Pokeball, pokemon: Pokemon, player: Player):
         follow = FollowBehaviour(
             speed_multiplier=5.0,
             min_distance=0.0,
-            targeting_system=EntityTargetingSystem(target=player)
+            targeting_system=EntityTargetingSystem(target=player),
         )
         pokemon.movement_controller = follow
     else:
         temp_flee = TemporaryBehaviour(
             behaviour=FleeBehaviour(
                 speed_multiplier=5.0,
-                targeting_system=EntityTargetingSystem(target=player)
+                targeting_system=EntityTargetingSystem(target=player),
             ),
             fallback=pokemon.movement_controller,
             duration=300,

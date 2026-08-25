@@ -61,7 +61,10 @@ class NearestTargeting:
             if nearby_entity.id == entity.id:
                 continue  # Skip self
             distance = get_distance(entity.x, entity.y, nearby_entity)
-            if distance < closest_distance and distance <= self.start_targeting_distance:
+            if (
+                distance < closest_distance
+                and distance <= self.start_targeting_distance
+            ):
                 closest_entity = nearby_entity
                 closest_distance = distance
         self.current_target = closest_entity

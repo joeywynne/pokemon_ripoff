@@ -32,7 +32,7 @@ class Pokemon(Entity):
             species.mass,
             species.speed,
             species.sprite_info,
-            movement_controller=BEHAVIOUR_FACTORIES[species.behaviour_id]()
+            movement_controller=BEHAVIOUR_FACTORIES[species.behaviour_id](),
         )
         self.hp = species.base_hp
         self.status = PokemonState.HEALTHY
@@ -72,7 +72,7 @@ class Pokemon(Entity):
         catch_term = (self.species.catch_rate + 1) / (ball_value + 1)
         f_term = (f + 1) / 256
         return status_prior + (catch_term * f_term)
-    
+
     def mark_captured(self):
         self.is_captured = True
         self.reset_stats_when_captured()

@@ -26,7 +26,8 @@ class MapGenerator:
                 # Find the closest region to this cell
                 closest_region = min(
                     region_seeds,
-                    key=lambda region: (region.centre_x - x) ** 2 + (region.centre_y - y) ** 2
+                    key=lambda region: (region.centre_x - x) ** 2
+                    + (region.centre_y - y) ** 2,
                 )
                 grid[y][x] = closest_region
 

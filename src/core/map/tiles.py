@@ -1,4 +1,3 @@
-
 from src.core.settings import BLACK, BLUE, BROWN, GREEN, RED, WHITE
 
 Colour = tuple[int, int, int]
@@ -6,7 +5,6 @@ Colour = tuple[int, int, int]
 # Long grass slower
 # Some sort of sharp or poison effect
 # Paths faster
-
 
 
 class Tile:
