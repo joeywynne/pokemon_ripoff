@@ -1,0 +1,84 @@
+POKEMON RIPOFF - PRIORITISED REFACTOR AND DEVELOPMENT PLAN
+
+TESTING PRIORITIES
+These areas should receive focused tests before more gameplay behavior is added:
+1. [ ] Movement intentions: four-way and diagonal player movement, zero input, normalized speed, facing direction, and behaviour timers.
+2. [ ] Movement/collision: wall blocking, map-edge blocking, entity separation, diagonal overlap, z-height interaction, and final-position safety.
+3. [ ] Targeting: self exclusion, vision cone boundaries, angle wraparound, nearest-target retention, lost-target distance, and active entity filtering.
+4. [ ] Pokeball physics: charge limits, trajectory simulation, damping, bounce states, ground resistance, lifetime, and collision eligibility.
+5. [ ] Capture mechanics: health thresholds, status conditions, ball values, catch probability bounds, failed catches, buddy protection, and party insertion.
+6. [ ] Party lifecycle: capture, rename, buddy selection/deselection, buddy position, party removal, Pokedex updates, and duplicate-capture prevention.
+7. [ ] Game state/events: pending event ordering, event consumption, capture state transitions, and state changes remaining deterministic.
+8. [ ] World generation: dimensions, valid region assignment, seeded reproducibility, passable/solid tiles, map edges, and entity-safe spawn positions.
+9. [ ] Biome/tile rules: biome-to-tile conversion, water/ground/urban mappings, speed modifiers, passability, and future transition boundaries.
+10. [ ] Composite behaviours: stationary/wander transitions, follow/flee selection, teleport timing, buddy follow/attack behavior, and temporary fallback behavior.
+11. [ ] UI state: party navigation, repeat-key timing, buddy selection, renaming submit/cancel, modal stack close behavior, and empty-party behavior.
+12. [ ] Rendering smoke tests: Pygame initialization, map rendering, entity rendering, target indicator, trajectory preview, and UI display in headless mode.
+13. [ ] CLI and application lifecycle: argument parsing, debug mode, quit handling, initialization failure, fixed updates, rendering, and clean Pygame shutdown.
+14. [ ] Save and progression boundaries when implemented: serialization round trips, migration, invalid data handling, party constraints, XP/level calculations, and economy/reputation invariants.
+
+CONCEPT
+A top-down, real-time Pygame creature-catching and exploration game. The player explores a procedural world, encounters wild Pokemon-like creatures, throws Pokeballs, builds a party, chooses a buddy, and will eventually gain combat, progression, economy, crafting, and reputation systems.
+
+P0 - STRUCTURAL CORRECTNESS AND TEST FOUNDATION
+1. [x] Establish a real test suite for pure movement, targeting, collision, catching, party, world generation, and UI state. Add pytest to requirements_dev.txt and configure a repeatable test command.
+2. [x] Add an application entry point test and a short Pygame smoke test that initializes, updates, renders, and shuts down without a display where possible.
+3. [ ] Fix the buddy attack path. BuddyBehaviour currently passes a target object where the follow behaviour expects an UpdateContext; route entity-target combat through a direct target API instead.
+4. [ ] Correct captured/buddy lifecycle. A captured Pokemon used as a buddy must remain in the party and in Pokedex data, while the world entity should be a temporary active entity; avoid toggling is_captured off in setup_buddy().
+5. [ ] Make capture and removal atomic. process_pokeball_hit() should emit an interaction/event and move party insertion into one validated transition rather than mutating party state during collision resolution.
+6. [ ] Separate update intention from entity mutation. Keep entity.update_intended()/behaviour calculations side-effect-free and handle timers, teleport shrinking, projectile timers, and entity creation explicitly.
+7. [ ] Replace the ad-hoc event list on GameState with a typed event queue contract. Define capture, rename, damage, knockout, item, and screen events consistently.
+8. [ ] Remove circular and hidden dependencies. Introduce clear imports between core, entities, behaviours, world, pokemon, display, and ui; keep contracts neutral and protocol-only.
+9. [ ] Replace string behaviour IDs and species data scattered across modules with immutable, validated species/behaviour definitions and a central registry.
+10. [ ] Define and enforce one convention for world coordinates, grid coordinates, rect coordinates, z-height, and delta movement. Add conversion helpers and focused tests.
+
+P1 - CORE ARCHITECTURE REFACTOR
+11. [ ] Split Game into explicit systems: app lifecycle, input, world simulation, physics/collision, interactions, game state, UI, and rendering. Game should coordinate systems, not implement all of them.
+12. [ ] Introduce a fixed-step simulation loop separate from Pygame rendering. Use a constant timestep for movement, projectile, timer, capture, and AI behaviour updates.
+13. [ ] Extract an entity/component model boundary or a stable entity interface. Define position, size, velocity, sprite, active state, and behaviour capabilities clearly.
+14. [ ] Refactor Entity.update_intended() and MovementBehaviour to return a complete intention object, so no method inspects Pygame key state or mutates the entity through the behaviour.
+15. [ ] Rework movement/collision into two phases: intent generation, then movement resolution. Remove repeated broad entity pair passes and repeated render-state mutation.
+16. [ ] Replace manual pair collision loops with a spatially indexed narrow-phase implementation for the current 48x48 tile map, preserving deterministic interaction order.
+17. [ ] Clarify projectile physics: separate throw arc, flight position, bounce state, lifetime, collision eligibility, and capture attempt timing.
+18. [ ] Consolidate targeting systems. Fix cone angle wraparound and add filters for species, buddy, player, projectile, active, and captured entities.
+19. [ ] Prevent wild Pokemon from targeting or acting on other wild Pokemon unless a combat/spawn rule explicitly enables it.
+20. [ ] Centralize Pygame asset loading, fonts, colours, and constants. Make paths relative to a project asset root and cache all immutable surfaces safely.
+21. [ ] Replace screen-specific inline Pygame drawing with retained UI components or a small layout/render API. Fix panel/subtitle rendering for multiline text and narrow widths.
+22. [ ] Remove unreachable or placeholder UI/code paths, especially inventory stubs and print-based ActionTile behaviour, once they have an implemented event destination.
+
+P2 - WORLD AND SPAWN MODEL
+23. [ ] Define a complete world-generation pipeline: biome region generation, biome transitions, tile generation, feature placement, collision generation, and Pokemon spawning.
+24. [ ] Replace nearest-hard-coded-region assignment with a seeded Voronoi or noise-based region generator that supports reproducible seeds and inspectable debug output.
+25. [ ] Implement the planned biome transitions: beach, shore, deep water, forest/dense forest, grass variants, and urban ground.
+26. [ ] Add real feature layers for rivers, roads/paths, buildings, forests, bushes, flowers, and ground details rather than encoding everything into the four tile booleans.
+27. [ ] Give every tile a complete passability and effect model: is_passable, speed modifier, encounter modifier, damage/status effect, and action callback/event type.
+28. [ ] Move Pokemon spawn configuration to species/biome rules with density, level, time, weather, terrain, and proximity constraints.
+29. [ ] Prevent initial entities and respawns from spawning on walls, water, out of bounds, or directly on the player.
+30. [ ] Expose world seed, dimensions, and generation parameters through argparse and save the resulting state for repeatable debugging.
+
+P3 - GAMEPLAY FOUNDATION
+31. [ ] Decide and implement an exact Generation N catch formula and ball catalogue. Remove the 100-percent prototype behavior and make health/status/ball modifiers visible and testable.
+32. [ ] Add real Pokemon health and damage instead of only base_hp. Define damage, status, stun/knockout, recovery, and catchability states.
+33. [ ] Implement a small real-time combat system: attacks, attack ranges, cooldowns, defense, status effects, flee behavior, and buddy/manual targets.
+34. [ ] Define the knockout policy: stun by default, catchable stunned Pokemon, and explicit finish/XP action with clear consequences.
+35. [ ] Implement animated movement and state transitions for idle, walk, chase, flee, attack, teleport, stun, captured, and inactive states.
+36. [ ] Implement buddy AI modes: follow, defensive, and aggressive. Add a safe follow range, return behavior, target acquisition, and mode switching.
+37. [ ] Add party ordering, limit rules, party-to-box/storage behavior, and robust buddy swap/despawn behavior.
+38. [ ] Implement Pokedex encounter/capture statistics and species pages rather than only a captured boolean.
+39. [ ] Add saves: world seed, player position, party, Pokemon stats, Pokedex, inventory, money, reputation, and settings.
+40. [ ] Add pause, main menu, settings, and confirmation flows around destructive or irreversible actions.
+
+P4 - PROGRESSION AND ECONOMY
+41. [ ] Define XP, levels, evolution triggers, stat growth, and species learnsets.
+42. [ ] Implement move acquisition and management: XP/level moves, research-point purchases, swap, and preview of move effects.
+43. [ ] Implement forageable items, crafting recipes, item inventory, item use, and an item shop.
+44. [ ] Implement money/reputation systems and the trade/research-reputation choices.
+45. [ ] Build the trading or release system if retained. Clearly define rewards and reputation consequences rather than an irresponsible real-world analogy.
+46. [ ] Add research points as a secondary progression currency earned by capture, completion, crafting, or research tasks.
+
+P5 - QUALITY, DOCUMENTATION, AND CONTENT
+47. [ ] Expand README.md with setup, controls, architecture overview, test/run commands, world seed format, and gameplay goals.
+48. [ ] Add developer documentation for behaviour, entities, species, tile, UI, and event extension patterns.
+49. [ ] Replace copyright-sensitive project and asset naming where appropriate and document the licensing/source of every original or third-party asset.
+50. [ ] Add deterministic seeds and debug overlays for regions, collision cells, targeting cones, AI state, FPS, entity IDs, and pending events.
+51. [ ] Establish a release checklist: clean install, test suite, lint/format, Pygame smoke run, save migration, and asset validation.
