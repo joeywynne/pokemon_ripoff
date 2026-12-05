@@ -16,6 +16,7 @@ These areas should receive focused tests before more gameplay behavior is added:
 12. [ ] Rendering smoke tests: Pygame initialization, map rendering, entity rendering, target indicator, trajectory preview, and UI display in headless mode.
 13. [ ] CLI and application lifecycle: argument parsing, debug mode, quit handling, initialization failure, fixed updates, rendering, and clean Pygame shutdown.
 14. [ ] Save and progression boundaries when implemented: serialization round trips, migration, invalid data handling, party constraints, XP/level calculations, and economy/reputation invariants.
+15. [ ] Buddy targeting regression: toggling, clearing, inactive targets, and controller-owned attack target state must never read attack_target from Pokemon or another entity class.
 
 CONCEPT
 A top-down, real-time Pygame creature-catching and exploration game. The player explores a procedural world, encounters wild Pokemon-like creatures, throws Pokeballs, builds a party, chooses a buddy, and will eventually gain combat, progression, economy, crafting, and reputation systems.
@@ -23,7 +24,7 @@ A top-down, real-time Pygame creature-catching and exploration game. The player 
 P0 - STRUCTURAL CORRECTNESS AND TEST FOUNDATION
 1. [x] Establish a real test suite for pure movement, targeting, collision, catching, party, world generation, and UI state. Add pytest to requirements_dev.txt and configure a repeatable test command.
 2. [x] Add an application entry point test and a short Pygame smoke test that initializes, updates, renders, and shuts down without a display where possible.
-3. [ ] Fix the buddy attack path. BuddyBehaviour currently passes a target object where the follow behaviour expects an UpdateContext; route entity-target combat through a direct target API instead.
+3. [x] Fix the buddy attack path. BuddyBehaviour currently passes a target object where the follow behaviour expects an UpdateContext; route entity-target combat through a direct target API instead.
 4. [ ] Correct captured/buddy lifecycle. A captured Pokemon used as a buddy must remain in the party and in Pokedex data, while the world entity should be a temporary active entity; avoid toggling is_captured off in setup_buddy().
 5. [ ] Make capture and removal atomic. process_pokeball_hit() should emit an interaction/event and move party insertion into one validated transition rather than mutating party state during collision resolution.
 6. [ ] Separate update intention from entity mutation. Keep entity.update_intended()/behaviour calculations side-effect-free and handle timers, teleport shrinking, projectile timers, and entity creation explicitly.
@@ -31,6 +32,7 @@ P0 - STRUCTURAL CORRECTNESS AND TEST FOUNDATION
 8. [ ] Remove circular and hidden dependencies. Introduce clear imports between core, entities, behaviours, world, pokemon, display, and ui; keep contracts neutral and protocol-only.
 9. [ ] Replace string behaviour IDs and species data scattered across modules with immutable, validated species/behaviour definitions and a central registry.
 10. [ ] Define and enforce one convention for world coordinates, grid coordinates, rect coordinates, z-height, and delta movement. Add conversion helpers and focused tests.
+11. [ ] Test and enforce entity/controller ownership boundaries. Movement and targeting state such as BuddyBehaviour.attack_target must belong to the controller, not the Pokemon entity.
 
 P1 - CORE ARCHITECTURE REFACTOR
 11. [ ] Split Game into explicit systems: app lifecycle, input, world simulation, physics/collision, interactions, game state, UI, and rendering. Game should coordinate systems, not implement all of them.

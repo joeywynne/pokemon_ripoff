@@ -3,6 +3,7 @@ import logging
 import pygame
 
 from src.behaviours.movement_system import move_entities
+from src.behaviours.composite_behaviours import BuddyBehaviour
 from src.contracts import UpdateContext
 from src.core.camera import Camera
 from src.core.events import PokemonCapturedEvent
@@ -179,10 +180,9 @@ class Game:
         buddy = self.game_state.get_buddy()
         target = self.player.current_target
         if buddy and target:
-            if buddy.attack_target == target:
-                buddy.attack_target = None
-            else:
-                buddy.attack_target = target
+            controller = buddy.movement_controller
+            if isinstance(controller, BuddyBehaviour):
+                controller.toggle_attack_target(target)
 
     def log_debug_info(self):
         if not self.debug:

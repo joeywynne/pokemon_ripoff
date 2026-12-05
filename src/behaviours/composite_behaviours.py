@@ -141,10 +141,22 @@ class BuddyBehaviour(MovementBehaviour):
         )
         self.attack_target = None
 
-    def get_intended_move(self, entity, update_context) -> tuple[float, float]:
-        if self.attack_target:
-            # Target is Pokemon - chase it
-            return self.attack.get_intended_move(entity, self.attack_target)
+    def toggle_attack_target(self, target) -> None:
+        if self.attack_target == target:
+            self.attack_target = None
         else:
-            # No target - follow player
-            return self.follow_player.get_intended_move(entity, update_context)
+            self.attack_target = target
+
+    def clear_attack_target(self) -> None:
+        self.attack_target = None
+
+    def get_intended_move(self, entity, update_context) -> tuple[float, float]:
+        if self.attack_target is not None:
+            if not self.attack_target.is_active:
+                self.attack_target = None
+                return self.follow_player.get_intended_move(entity, update_context)
+            
+            # Target is Pokemon - chase it
+            return self.attack.move_towards_target(entity, self.attack_target)
+        # No target - follow player
+        return self.follow_player.get_intended_move(entity, update_context)

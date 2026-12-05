@@ -41,6 +41,9 @@ class GameState:
     def remove_pokemon_from_party(self, pokemon: Pokemon) -> None:
         self.party.remove(pokemon)
 
+    def get_buddy(self) -> Pokemon | None:
+        return try_get_pokemon(self.party, self.buddy_index)
+
     def swap_buddy(self, buddy_index: int, pos_x: float, pos_y: float):
         if self.buddy_index == buddy_index:
             return
@@ -60,6 +63,9 @@ class GameState:
 
     def setup_buddy(self, pos_x: float, pos_y: float) -> Pokemon | None:
         new_buddy = try_get_pokemon(self.party, self.buddy_index)
+        if new_buddy is None:
+            return None
+
         new_buddy.is_buddy = True
         new_buddy.is_captured = False
         new_buddy.is_active = True

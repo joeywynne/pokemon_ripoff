@@ -1,5 +1,7 @@
 # pokemon_ripoff
 
+See [Player Controls](CONTROLS.md) for the currently implemented keyboard controls.
+
 ## Development
 
 ### Windows PowerShell
