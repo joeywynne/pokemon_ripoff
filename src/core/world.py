@@ -37,3 +37,12 @@ class World:
             self.active_entities.extend(new_entities)
 
         move_entities(self.active_entities, self.collision_map, self.game_state, self.player)
+
+    def swap_buddy(self, buddy_index, player_x, player_y):
+        player_x = self.player.x + self.player.size / 2
+        player_y = self.player.y + self.player.size / 2
+        
+        buddy = self.game_state.swap_buddy(buddy_index, player_x, player_y)
+        self.active_entities[:] = [entity for entity in self.active_entities if entity.is_active]
+        if buddy:
+            self.active_entities.append(buddy)

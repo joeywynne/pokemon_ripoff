@@ -1,5 +1,4 @@
 import logging
-from re import match
 
 import pygame
 
@@ -122,19 +121,7 @@ class Game:
         self.ui_handler.close_screen()
 
     def commit_party_changes(self, buddy_index):
-        player_x = self.world.player.x + self.world.player.size / 2
-        player_y = self.world.player.y + self.world.player.size / 2
-        buddy = self.game_state.swap_buddy(
-            buddy_index,
-            player_x,
-            player_y,
-        )
-        # TODO: Feels like a communication refactor.
-        self.world.active_entities[:] = [entity for entity in self.world.active_entities if entity.is_active]
-
-        if buddy:
-            # TODO: communication refactor.
-            self.world.active_entities.append(buddy)
+        self.world.swap_buddy(buddy_index)
 
     def open_renaming_modal(self, pokemon):
         def rename_pokemon(modal):

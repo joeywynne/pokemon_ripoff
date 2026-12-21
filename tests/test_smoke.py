@@ -98,3 +98,84 @@ def test_world_updates_abra_near_player():
     world.update({})
 
     assert abra.size < ABRA.size
+
+
+def test_world_switches_and_removes_buddies():
+    from src.core.game_state import GameState
+    from src.core.map.collision_map import generate_collision_map
+    from src.core.map.tile_map import TileMap
+    from src.core.world import World
+    from src.entities.pokemon import Pokemon
+    from src.pokemon.species import ABRA, DROWZEE
+
+    tile_map = TileMap(20, 20)
+    state = GameState.new_game()
+    first = Pokemon(0, 0, ABRA)
+    second = Pokemon(0, 0, DROWZEE)
+    first.is_active = second.is_active = False
+    state.party.extend([first, second])
+    world = World(state, tile_map, generate_collision_map(tile_map))
+    entities = world.active_entities
+
+    world.swap_buddy(0, 100, 120)
+    assert state.get_buddy() is first
+    assert first.is_active and first.is_buddy
+    assert (first.x, first.y) == (100, 120)
+    assert entities.count(first) == 1
+
+    world.swap_buddy(0, 200, 220)
+    assert entities.count(first) == 1
+    assert (first.x, first.y) == (100, 120)
+
+    world.swap_buddy(1, 200, 220)
+    assert state.get_buddy() is second
+    assert not first.is_active and not first.is_buddy
+    assert first not in entities
+    assert second.is_active and second.is_buddy
+    assert (second.x, second.y) == (200, 220)
+    assert entities.count(second) == 1
+
+    world.swap_buddy(-1, 0, 0)
+    assert state.get_buddy() is None
+    assert not second.is_active and not second.is_buddy
+    assert second not in entities
+    assert world.player in entities
+    assert world.active_entities is entities
+
+
+def test_closing_party_screen_places_buddy_in_world():
+    import pygame
+
+    from src.core.game import Game
+    from src.core.map.collision_map import generate_collision_map
+    from src.core.map.tile_map import TileMap
+    from src.entities.pokemon import Pokemon
+    from src.pokemon.species import ABRA
+
+    tile_map = TileMap(20, 20)
+    game = Game(tile_map, generate_collision_map(tile_map))
+    try:
+        buddy = Pokemon(0, 0, ABRA)
+        buddy.is_active = False
+        game.game_state.party.append(buddy)
+        entities = game.world.active_entities
+
+        game.open_party_screen()
+        game.ui_handler.handle_event(
+            pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE)
+        )
+        game.ui_handler.handle_event(
+            pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE)
+        )
+
+        player = game.world.player
+        assert not game.ui_handler.is_open
+        assert game.game_state.get_buddy() is buddy
+        assert (buddy.x, buddy.y) == (
+            player.x + player.size / 2,
+            player.y + player.size / 2,
+        )
+        assert buddy in entities
+        assert game.renderer.entities_renderer.entities is entities
+    finally:
+        pygame.quit()
