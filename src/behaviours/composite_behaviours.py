@@ -155,7 +155,7 @@ class BuddyBehaviour(MovementBehaviour):
             if not self.attack_target.is_active:
                 self.attack_target = None
                 return self.follow_player.get_intended_move(entity, update_context)
-            
+
             # Target is Pokemon - chase it
             return self.attack.move_towards_target(entity, self.attack_target)
         # No target - follow player

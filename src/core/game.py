@@ -2,7 +2,6 @@ import logging
 
 import pygame
 
-from src.behaviours.composite_behaviours import BuddyBehaviour
 from src.core.camera import Camera
 from src.core.events import PokemonCapturedEvent
 from src.core.game_state import GameState
@@ -24,7 +23,9 @@ logger = logging.getLogger(__name__)
 
 
 class Game:
-    def __init__(self, tile_map: TileMap, collision_map: CollisionMap, debug: bool = False):
+    def __init__(
+        self, tile_map: TileMap, collision_map: CollisionMap, debug: bool = False
+    ):
         self.map_width = tile_map.width * tile_map.grid_size
         self.map_height = tile_map.height * tile_map.grid_size
         pygame.init()
@@ -40,7 +41,10 @@ class Game:
         self.world = World(self.game_state, tile_map, collision_map)
         map_renderer = MapRenderer(tile_map, assets)
         self.camera = Camera(
-            SCREEN_WIDTH, SCREEN_HEIGHT, self.map_width, self.map_height,
+            SCREEN_WIDTH,
+            SCREEN_HEIGHT,
+            self.map_width,
+            self.map_height,
         )
         entities_renderer = EntitiesRenderer(self.world.active_entities, assets)
         self.renderer = Renderer(self.screen, entities_renderer, map_renderer)
@@ -69,7 +73,7 @@ class Game:
                 case pygame.K_i:
                     self.open_inventory_screen()
                 case pygame.K_a:
-                    self.toggle_buddy_attack_target()
+                    self.world.toggle_buddy_attack_target()
 
     def update(self):
         keys = pygame.key.get_pressed()
@@ -136,15 +140,6 @@ class Game:
                 on_cancel=lambda: self.ui_handler.close_screen(),
             )
         )
-
-    def toggle_buddy_attack_target(self):
-        buddy = self.game_state.get_buddy()
-        player = self.world.player
-        target = player.current_target
-        if buddy and target:
-            controller = buddy.movement_controller
-            if isinstance(controller, BuddyBehaviour):
-                controller.toggle_attack_target(target)
 
     def log_debug_info(self):
         if not self.debug:

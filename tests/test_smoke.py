@@ -117,17 +117,21 @@ def test_world_switches_and_removes_buddies():
     world = World(state, tile_map, generate_collision_map(tile_map))
     entities = world.active_entities
 
-    world.swap_buddy(0, 100, 120)
+    world.player.x = 100 - world.player.size / 2
+    world.player.y = 120 - world.player.size / 2
+    world.swap_buddy(0)
     assert state.get_buddy() is first
     assert first.is_active and first.is_buddy
     assert (first.x, first.y) == (100, 120)
     assert entities.count(first) == 1
 
-    world.swap_buddy(0, 200, 220)
+    world.player.x = 200 - world.player.size / 2
+    world.player.y = 220 - world.player.size / 2
+    world.swap_buddy(0)
     assert entities.count(first) == 1
     assert (first.x, first.y) == (100, 120)
 
-    world.swap_buddy(1, 200, 220)
+    world.swap_buddy(1)
     assert state.get_buddy() is second
     assert not first.is_active and not first.is_buddy
     assert first not in entities
@@ -135,7 +139,7 @@ def test_world_switches_and_removes_buddies():
     assert (second.x, second.y) == (200, 220)
     assert entities.count(second) == 1
 
-    world.swap_buddy(-1, 0, 0)
+    world.swap_buddy(-1)
     assert state.get_buddy() is None
     assert not second.is_active and not second.is_buddy
     assert second not in entities
@@ -177,5 +181,93 @@ def test_closing_party_screen_places_buddy_in_world():
         )
         assert buddy in entities
         assert game.renderer.entities_renderer.entities is entities
+    finally:
+        pygame.quit()
+
+
+def test_world_toggles_buddy_attack_target():
+    from src.core.game_state import GameState
+    from src.core.map.collision_map import generate_collision_map
+    from src.core.map.tile_map import TileMap
+    from src.core.world import World
+    from src.entities.pokemon import Pokemon
+    from src.pokemon.species import ABRA, DROWZEE
+
+    tile_map = TileMap(20, 20)
+    state = GameState.new_game()
+    buddy = Pokemon(0, 0, ABRA)
+    state.party.append(buddy)
+    world = World(state, tile_map, generate_collision_map(tile_map))
+    world.swap_buddy(0)
+    first_target = Pokemon(100, 100, ABRA)
+    second_target = Pokemon(200, 200, DROWZEE)
+    controller = buddy.movement_controller
+
+    world.player.current_target = first_target
+    world.toggle_buddy_attack_target()
+    assert controller.attack_target is first_target
+
+    world.toggle_buddy_attack_target()
+    assert controller.attack_target is None
+
+    world.toggle_buddy_attack_target()
+    world.player.current_target = second_target
+    world.toggle_buddy_attack_target()
+    assert controller.attack_target is second_target
+
+    world.player.current_target = None
+    world.toggle_buddy_attack_target()
+    assert controller.attack_target is second_target
+
+
+def test_world_attack_target_without_buddy_or_buddy_controller():
+    from src.behaviours.behaviour import StationaryBehaviour
+    from src.core.game_state import GameState
+    from src.core.map.collision_map import generate_collision_map
+    from src.core.map.tile_map import TileMap
+    from src.core.world import World
+    from src.entities.pokemon import Pokemon
+    from src.pokemon.species import ABRA
+
+    tile_map = TileMap(20, 20)
+    state = GameState.new_game()
+    world = World(state, tile_map, generate_collision_map(tile_map))
+    world.player.current_target = Pokemon(100, 100, ABRA)
+
+    world.toggle_buddy_attack_target()
+    assert state.get_buddy() is None
+
+    buddy = Pokemon(0, 0, ABRA)
+    state.party.append(buddy)
+    world.swap_buddy(0)
+    controller = StationaryBehaviour()
+    buddy.movement_controller = controller
+    world.toggle_buddy_attack_target()
+    assert buddy.movement_controller is controller
+
+
+def test_game_routes_attack_key_to_world(monkeypatch):
+    import pygame
+
+    from src.core.game import Game
+    from src.core.map.collision_map import generate_collision_map
+    from src.core.map.tile_map import TileMap
+
+    tile_map = TileMap(20, 20)
+    game = Game(tile_map, generate_collision_map(tile_map))
+    try:
+        calls = []
+        monkeypatch.setattr(
+            game.world,
+            "toggle_buddy_attack_target",
+            lambda: calls.append(True),
+            raising=False,
+        )
+        event = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_a)
+        monkeypatch.setattr(pygame.event, "get", lambda: [event])
+
+        game.handle_events()
+
+        assert calls == [True]
     finally:
         pygame.quit()

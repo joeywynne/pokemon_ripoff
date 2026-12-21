@@ -14,18 +14,26 @@ Create and activate the virtual environment, then install the dependencies:
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt -r requirements_dev.txt
+python -m pre_commit install
 ```
 
 Start the game:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.main
+python -m src.main
 ```
 
 Run the tests:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest
+python -m pytest
+```
+
+Check lint and formatting:
+
+```powershell
+python -m ruff check .
+python -m black --check .
 ```
 
 ### Windows Git Bash
@@ -36,20 +44,30 @@ Create and activate the virtual environment, then install the dependencies:
 python -m venv .venv
 source .venv/Scripts/activate
 python -m pip install -r requirements.txt -r requirements_dev.txt
+python -m pre_commit install
 ```
 
 Start the game:
 
 ```bash
-.venv/Scripts/python.exe -m src.main
+python -m src.main
 ```
 
 Run the tests:
 
 ```bash
-.venv/Scripts/python.exe -m pytest
+python -m pytest
+```
+
+Check lint and formatting:
+
+```bash
+python -m ruff check .
+python -m black --check .
 ```
 
 Add `--debug` to the game command to enable debug logging and the FPS display.
 
 The test configuration uses a dummy Pygame video and audio driver, so the suite can run in headless environments.
+The installed pre-commit hook checks staged Python files with Ruff and Black.
+If Black reports formatting errors, run `python -m black .` and stage the changes.
