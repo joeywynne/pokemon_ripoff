@@ -1,0 +1,39 @@
+from src.behaviours.movement_system import move_entities
+from src.contracts import UpdateContext
+from src.core.game_state import GameState
+from src.core.map.collision_map import CollisionMap
+from src.core.map.tile_map import TileMap
+from src.core.settings import SCREEN_HEIGHT, SCREEN_WIDTH
+from src.entities.player import Player
+from src.entities.pokemon import generate_pokemon
+
+
+class World:
+    def __init__(self, game_state: GameState, tile_map: TileMap, collision_map: CollisionMap):
+        self.map_width = tile_map.width * tile_map.grid_size
+        self.map_height = tile_map.height * tile_map.grid_size
+        self.player = Player(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
+        self.pokemon = generate_pokemon(6, self.map_width, self.map_height)
+        self.active_entities = self.pokemon + [self.player]
+        self.collision_map = collision_map
+        self.game_state = game_state
+
+    def update(self, keys):
+        # Get the desired moves for all entities
+        new_entities = []
+        for entity in self.active_entities:
+            context = UpdateContext(
+                keys=keys,
+                nearby_entities=self.active_entities,
+                player_position=self.player,
+                map_size=(self.map_width, self.map_height),
+            )
+            pokeball = entity.update_intended(context)
+            if pokeball:
+                new_entities.append(pokeball)
+
+        # Add the pokeball to the entities list if it was created
+        if new_entities != []:
+            self.active_entities.extend(new_entities)
+
+        move_entities(self.active_entities, self.collision_map, self.game_state, self.player)
