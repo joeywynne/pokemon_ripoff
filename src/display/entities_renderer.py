@@ -56,7 +56,6 @@ class EntitiesRenderer:
             )
 
             if getattr(entity, "is_buddy", False):
-
                 t = pygame.time.get_ticks() / 500
                 pulse = (math.sin(t) + 1) / 2
                 alpha = int(40 + pulse * 160)  # 80 → 200

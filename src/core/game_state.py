@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
+from uuid import UUID
 
-from src.behaviours.composite_behaviours import BuddyBehaviour
 from src.core.events import PokemonCapturedEvent
 from src.entities.pokemon import Pokemon
 from src.pokemon.registry import ALL_SPECIES
@@ -8,10 +8,9 @@ from src.pokemon.registry import ALL_SPECIES
 
 @dataclass
 class GameState:
-
     party: list[Pokemon] = field(default_factory=list)
     pokedex: dict[str, bool] = field(default_factory=dict)
-    buddy_index: int = -1
+    buddy_id: UUID | None = None
     pending_events: list = field(default_factory=list)
     reputation: int = 0
     money: int = 0
@@ -39,42 +38,23 @@ class GameState:
         self.pending_events.append(PokemonCapturedEvent(pokemon=pokemon))
 
     def remove_pokemon_from_party(self, pokemon: Pokemon) -> None:
+        if pokemon.is_buddy:
+            self.buddy_id = None
+        pokemon.is_active = False
         self.party.remove(pokemon)
 
     def get_buddy(self) -> Pokemon | None:
-        return try_get_pokemon(self.party, self.buddy_index)
+        return try_get_pokemon(self.party, self.buddy_id)
 
-    def swap_buddy(self, buddy_index: int, pos_x: float, pos_y: float):
-        if self.buddy_index == buddy_index:
-            return
-
-        # Deactivate previous pokemon
-        prev_buddy = try_get_pokemon(self.party, self.buddy_index)
-        if prev_buddy:
-            prev_buddy.is_active = False
-            prev_buddy.is_buddy = False
-
-        self.buddy_index = buddy_index
-        if buddy_index == -1:
-            return
-
-        # Create and set pokemon
-        return self.setup_buddy(pos_x, pos_y)
-
-    def setup_buddy(self, pos_x: float, pos_y: float) -> Pokemon | None:
-        new_buddy = try_get_pokemon(self.party, self.buddy_index)
-        if new_buddy is None:
-            return None
-
-        new_buddy.is_buddy = True
-        new_buddy.is_captured = False
-        new_buddy.is_active = True
-        new_buddy.x = pos_x
-        new_buddy.y = pos_y
-        new_buddy.movement_controller = BuddyBehaviour()
-        return new_buddy
+    def select_buddy(self, buddy_id: UUID | None):
+        if not ((buddy_id in [p.id for p in self.party]) or (buddy_id is None)):
+            raise ValueError(
+                f"Trying to select a buddy with id: {buddy_id}. This does not exist"
+            )
+        self.buddy_id = buddy_id
 
 
-def try_get_pokemon(party, index):
-    if 0 <= index < len(party):
-        return party[index]
+def try_get_pokemon(party: list[Pokemon], pokemon_id: UUID | None) -> Pokemon | None:
+    for pokemon in party:
+        if pokemon.id == pokemon_id:
+            return pokemon

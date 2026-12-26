@@ -5,12 +5,10 @@ from src.contracts import EntityPositionProtocol
 
 
 class TargetingProtocol(Protocol):
-
     def get_target(self, entity, nearby_entities) -> EntityPositionProtocol | None: ...
 
 
 class VisionTargeting:
-
     def get_target(self, entity, nearby_entities) -> EntityPositionProtocol | None:
         """Find the closest Pokemon to the entity within the entity's cone of vision."""
         closest_pokemon = None

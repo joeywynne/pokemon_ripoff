@@ -1,4 +1,5 @@
 import logging
+from uuid import UUID
 
 import pygame
 
@@ -121,11 +122,11 @@ class Game:
         self.ui_handler.open_screen(screen)
 
     def close_party_screen(self, party_screen):
-        self.commit_party_changes(party_screen.buddy_index)
+        self.commit_party_changes(party_screen.buddy_id)
         self.ui_handler.close_screen()
 
-    def commit_party_changes(self, buddy_index):
-        self.world.swap_buddy(buddy_index)
+    def commit_party_changes(self, buddy_id: UUID | None):
+        self.world.swap_buddy(buddy_id)
 
     def open_renaming_modal(self, pokemon):
         def rename_pokemon(modal):

@@ -17,7 +17,6 @@ class PokemonState(Enum):
 
 
 class Pokemon(Entity):
-
     def __init__(
         self,
         x,

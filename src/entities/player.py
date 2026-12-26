@@ -10,7 +10,6 @@ from src.utils import normalise_vector
 
 
 class Player(Entity):
-
     def __init__(self, x: int, y: int):
         super().__init__(
             x,

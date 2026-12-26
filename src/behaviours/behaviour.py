@@ -8,7 +8,6 @@ from src.core import settings
 
 
 class MovementBehaviour:
-
     def get_intended_move(self, entity, update_context) -> tuple[float, float]:
         # Default to no movement
         return 0, 0
@@ -192,7 +191,6 @@ class WanderBehaviour(MovementBehaviour):
 
 
 class FollowBehaviour(MovementBehaviour):
-
     def __init__(
         self,
         targeting_system: TargetingProtocol,
@@ -224,7 +222,6 @@ class FollowBehaviour(MovementBehaviour):
 
 
 class FleeBehaviour(MovementBehaviour):
-
     def __init__(
         self, targeting_system: TargetingProtocol, speed_multiplier: float = 1.0
     ):
@@ -273,7 +270,6 @@ class TeleportBehaviour(MovementBehaviour):
 
 
 class TemporaryBehaviour(MovementBehaviour):
-
     def __init__(
         self,
         behaviour: MovementBehaviour,

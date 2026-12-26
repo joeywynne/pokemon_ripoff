@@ -6,7 +6,6 @@ from src.world_generation.region_map import RegionMap
 
 
 class TileMap(GridMap):
-
     def __init__(self, width: int, height: int):
         # Initialize the grid with default tile type (e.g., "GRASS")
         default_tile_type = 1

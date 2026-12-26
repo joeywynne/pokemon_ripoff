@@ -22,7 +22,6 @@ class BehaviourState(Enum):
 
 
 class StationaryWanderBehaviour(MovementBehaviour):
-
     def __init__(self):
         self.wander = WanderBehaviour()
         self.idle = StationaryBehaviour()
@@ -47,7 +46,6 @@ class StationaryWanderBehaviour(MovementBehaviour):
 
 
 class WanderFollowBehaviour(MovementBehaviour):
-
     def __init__(
         self,
         follow_speed_multiplier=2.0,
@@ -75,7 +73,6 @@ class WanderFollowBehaviour(MovementBehaviour):
 
 
 class WanderFleeBehaviour(MovementBehaviour):
-
     def __init__(self, flee_speed_multiplier=2.0):
         flee_targeting = NearestTargeting(
             start_targeting_distance=100, stop_targeting_distance=150
@@ -93,7 +90,6 @@ class WanderFleeBehaviour(MovementBehaviour):
 
 
 class StationaryTeleportBehaviour(MovementBehaviour):
-
     def __init__(self, teleport_distance=150):
         self.state = BehaviourState.IDLE
         self.idle = StationaryBehaviour()

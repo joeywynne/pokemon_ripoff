@@ -15,15 +15,27 @@ class PartyScreen:
         self.renderer = renderer
         self.on_close = on_close
         self.on_rename = on_rename
-
-        self.buddy_index = game_state.buddy_index
+        self.buddy_id = self.game_state.buddy_id
         self.selected_index = max(0, self.buddy_index)
 
         # delay before we do another move
         self.move_timer = 0
         self.first_press = False
 
+    @property
+    def buddy_index(self) -> int:
+        return next(
+            (
+                i
+                for i, pokemon in enumerate(self.game_state.party)
+                if pokemon.id == self.buddy_id
+            ),
+            -1,
+        )
+
     def update(self, keys):
+        if not self.game_state.party:
+            return
         moving = keys[pygame.K_UP] or keys[pygame.K_DOWN]
 
         if not moving:
@@ -46,7 +58,7 @@ class PartyScreen:
             if event.key == pygame.K_SPACE:
                 self.try_select_buddy()
 
-            elif event.key == pygame.K_r:
+            elif event.key == pygame.K_r and self.game_state.party:
                 pokemon = self.game_state.party[self.selected_index]
                 self.on_rename(pokemon)
 
@@ -58,7 +70,7 @@ class PartyScreen:
         self.renderer.render(surface, self)
 
     def try_navigate(self, move_index: int, max_idx):
-        if self.move_timer > 0:
+        if self.move_timer > 0 or not self.game_state.party:
             return
 
         end_idx = self.selected_index + move_index
@@ -72,8 +84,12 @@ class PartyScreen:
         self.first_press = True
 
     def try_select_buddy(self):
-        if self.selected_index != self.buddy_index:
-            self.buddy_index = self.selected_index
+        if not self.game_state.party:
+            return
+
+        selected = self.game_state.party[self.selected_index]
+        if selected.id != self.buddy_id:
+            self.buddy_id = selected.id
         else:
             # Deselect buddy
-            self.buddy_index = -1
+            self.buddy_id = None
